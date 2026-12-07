@@ -19,6 +19,8 @@ function preview(post: ArticleProps): ArticleProps {
 		description: post.description,
 		image: post.image,
 		date: post.date,
+		author: post.author,
+		authorUrl: post.authorUrl,
 		type: post.type,
 		categories: post.categories ? [...post.categories] : undefined,
 		readingTime: post.readingTime ? { ...post.readingTime } : undefined,

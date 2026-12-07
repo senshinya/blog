@@ -58,6 +58,23 @@ test('article schema separates SEO description and preserves local publication t
 	assert.equal(result.person['@id'], 'https://blog.example/#author')
 })
 
+test('reprinted articles credit the original author and source in structured data', async () => {
+	const { articleSchemaData } = await import('./articleSeo.ts')
+	const result = articleSchemaData({
+		title: 'A reprint',
+		author: 'Erwin',
+		authorUrl: 'https://x.com/ErwinWu000',
+		originalUrl: 'https://x.com/ErwinWu000/status/2127418399672463751',
+	}, '/notes/reprint', 'zh-CN', {
+		url: 'https://blog.example/',
+		author: { name: 'shinya', homepage: 'https://github.com/senshinya', avatar: '/avatar.png' },
+	})
+	assert.equal(result.person.name, 'Erwin')
+	assert.equal(result.person.url, 'https://x.com/ErwinWu000')
+	assert.deepEqual(result.article.author, { '@id': 'https://x.com/ErwinWu000' })
+	assert.equal(result.article.isBasedOn, 'https://x.com/ErwinWu000/status/2127418399672463751')
+})
+
 test('series navigation reaches every chapter and existing translations', async () => {
 	const { articleSeries } = await import('./articleSeries.ts')
 	const { existsSync } = await import('node:fs')

@@ -12,8 +12,8 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 </script>
 
 <template>
-<div class="post-footer">
-	<div class="seal-row">
+<div v-if="!originalUrl || references || meta?.slots?.copyright" class="post-footer" :class="{ 'has-seal': !originalUrl }">
+	<div v-if="!originalUrl" class="seal-row">
 		<PostAuthorshipSeal :authorship />
 	</div>
 	<DefineTemplate v-slot="{ $slots, title, kind, showMobileTitle }">
@@ -38,7 +38,7 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 		</ul>
 	</ReuseTemplate>
 
-	<ReuseTemplate kind="license" :show-mobile-title="!!meta?.slots?.copyright" :title="meta?.slots?.copyright?.props?.title as string || $t('post.license')">
+	<ReuseTemplate v-if="!originalUrl || meta?.slots?.copyright" kind="license" :show-mobile-title="!!meta?.slots?.copyright" :title="meta?.slots?.copyright?.props?.title as string || $t('post.license')">
 		<ContentRenderer v-if="meta?.slots?.copyright" :value="meta?.slots?.copyright" />
 		<i18n-t v-else keypath="post.licenseNotice" tag="p">
 			<template #link>
@@ -57,10 +57,13 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 
 	position: relative;
 	margin: 3rem 0.5rem 2rem;
-	padding-inline-end: calc(var(--seal-size) + 1rem);
 	border: 1px solid var(--c-border);
 	border-radius: 1rem;
 	background-color: var(--c-bg-2);
+
+	&.has-seal {
+		padding-inline-end: calc(var(--seal-size) + 1rem);
+	}
 }
 
 .seal-row {
@@ -100,10 +103,13 @@ section {
 		flex-direction: column;
 		gap: 0.75rem;
 		margin: 1.5rem 0.5rem 2rem;
-		padding: 0;
 		border: 0;
 		border-radius: 0;
 		background: none;
+
+		&.has-seal {
+			padding-inline-end: 0;
+		}
 	}
 
 	.seal-row {

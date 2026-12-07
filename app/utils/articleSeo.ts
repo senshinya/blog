@@ -6,6 +6,9 @@ interface SeoArticle {
 	published?: string
 	image?: string
 	tags?: string[]
+	author?: string
+	authorUrl?: string
+	originalUrl?: string
 }
 
 interface SeoSite {
@@ -24,14 +27,15 @@ export function publicationDate(value?: string) {
 
 export function articleSchemaData(post: SeoArticle, path: string, language: string, site: SeoSite) {
 	const url = new URL(path, site.url).href
-	const personId = new URL('/#author', site.url).href
+	const personUrl = post.author ? post.authorUrl : 'https://shinya.click/'
+	const personId = post.author ? personUrl || `${url}#author` : new URL('/#author', site.url).href
 	return {
 		person: {
 			'@type': 'Person' as const,
 			'@id': personId,
-			'name': site.author.name,
-			'url': 'https://shinya.click/',
-			'sameAs': ['https://shinya.click/', site.author.homepage],
+			'name': post.author || site.author.name,
+			'url': personUrl,
+			'sameAs': post.author ? undefined : ['https://shinya.click/', site.author.homepage],
 		},
 		article: {
 			'@type': 'BlogPosting' as const,
@@ -40,6 +44,7 @@ export function articleSchemaData(post: SeoArticle, path: string, language: stri
 			'description': post.seoDescription || post.description,
 			'image': new URL(post.image || '/icons/og-logo.png', site.url).href,
 			'author': { '@id': personId },
+			'isBasedOn': post.originalUrl,
 			'datePublished': publicationDate(post.date || post.published),
 			'inLanguage': language,
 			'mainEntityOfPage': url,

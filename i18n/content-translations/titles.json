@@ -203,6 +203,18 @@
     "en": "Reading the Raft Paper",
     "ja": "Raft論文を読む"
   },
+  "posts/notes/part1-how-to-build-a-multi-agent-orchestrator.md": {
+    "path": "/notes/part1-how-to-build-a-multi-agent-orchestrator",
+    "zh": "如何从零构建一个多 Agent 编排器（上篇）",
+    "en": "How to Build a Multi-Agent Orchestrator from Scratch",
+    "ja": "マルチエージェント・オーケストレーターをゼロから作る（前編）"
+  },
+  "posts/notes/part2-how-to-build-a-multi-agent-orchestrator.md": {
+    "path": "/notes/part2-how-to-build-a-multi-agent-orchestrator",
+    "zh": "如何从零构建一个多 Agent 编排器（下篇）",
+    "en": "How to Build a Multi-Agent Orchestrator from Scratch (Part 2)",
+    "ja": "マルチエージェント・オーケストレーターをゼロから作る（後編）"
+  },
   "posts/projects/mydb/mydb0.md": {
     "path": "/projects/mydb/mydb0",
     "zh": "MYDB 0. 项目结构和一些不得不说的话",

@@ -51,8 +51,8 @@ const { copy, copied } = useClipboard({ source: shareText, legacy: true })
 		</div>
 
 		<div v-if="!meta?.hideInfo" class="post-info">
-			<a class="post-author" href="https://shinya.click/" :aria-label="$t('post.author', { name: blogConfig.author.name })">
-				{{ blogConfig.author.name }}
+			<a class="post-author" :href="author ? authorUrl : 'https://shinya.click/'" :aria-label="$t('post.author', { name: author || blogConfig.author.name })">
+				{{ author || blogConfig.author.name }}
 			</a>
 			<UtilDate
 				v-if="date"

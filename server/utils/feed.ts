@@ -71,7 +71,7 @@ export async function buildAtomFeed(event: H3Event, locale: keyof typeof MESSAGE
 		// 改用创建日期 —— 原先这里取的 post.updated 其实一篇文章都没写过，
 		// 等于一直在给 formatIsoDate 喂 undefined，顺带上面那句 order('updated') 也是在按空列排
 		updated: formatIsoDate(post.date),
-		author: { name: post.author || blogConfig.author.name },
+		author: { name: post.author || blogConfig.author.name, uri: post.authorUrl },
 		content: {
 			$type: 'html',
 			$: renderContent(post),

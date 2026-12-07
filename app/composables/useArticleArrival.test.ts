@@ -36,6 +36,14 @@ test('arrival carries only display metadata and the already displayed image', ()
 	assert.equal(arrival.visible, false, 'the old page must remain intact until its snapshot is captured')
 })
 
+test('the header during article navigation credits the same guest author as the article', () => {
+	const { state, service, post, event } = setup()
+	service.begin(event, { ...post, author: 'Erwin', authorUrl: 'https://x.com/ErwinWu000' })
+	const arrival = state.value as any
+	assert.equal(arrival.post.author, 'Erwin')
+	assert.equal(arrival.post.authorUrl, 'https://x.com/ErwinWu000')
+})
+
 test('modified, external and cancelled clicks keep ordinary link behavior', () => {
 	const { state, service, post, event, link } = setup()
 	for (const modifier of ['metaKey', 'ctrlKey', 'shiftKey', 'altKey', 'defaultPrevented']) {

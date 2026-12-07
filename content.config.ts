@@ -24,6 +24,9 @@ export interface ArticleSchema {
 	categories?: string[]
 	tags?: string[]
 	type?: ArticleType
+	author?: string
+	authorUrl?: string
+	originalUrl?: string
 	/** Original authorship; translations retain the same declaration. */
 	authorship?: Authorship
 
@@ -47,6 +50,9 @@ const articleSchema = z.object({
 	categories: z.array(z.string()).default([blogConfig.defaultCategory]),
 	tags: z.array(z.string()).default([]),
 	type: z.enum(articleTypes).optional().default(articleTypes[0]),
+	author: z.string().optional(),
+	authorUrl: z.string().optional(),
+	originalUrl: z.string().optional(),
 
 	authorship: z.enum(AUTHORSHIP_TYPES).default('human-only'),
 

@@ -48,6 +48,7 @@ const { widgets } = useWidgets(asideWidgetNames)
 
 if (post.value) {
 	useSeoMeta({
+		...(post.value.author ? { author: post.value.author } : {}),
 		title: post.value.seoTitle || post.value.title,
 		ogTitle: post.value.seoTitle || post.value.title,
 		twitterTitle: post.value.seoTitle || post.value.title,
